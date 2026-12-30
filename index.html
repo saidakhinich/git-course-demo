@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обновить инструкцию · База знаний в GitLab</title>
+<style>
+body{background:#f6f8fc;color:#16202a;font:17px/1.5 system-ui;margin:0}
+main{max-width:680px;margin:auto;padding:5vh 16px}
+header{color:#2450b8;font-weight:650;border-bottom:1px solid #d9dfe5;padding-bottom:14px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2}
+article,section{background:white;border:1px solid #d9dfe5;border-radius:14px;padding:20px;margin:16px 0}
+p{margin:0 0 16px}
+aside{background:#eaf7f0;color:#125b34;padding:12px;border-radius:9px}
+summary{cursor:pointer;color:#2450b8;font-weight:600}
+details{margin-top:14px}
+li{margin:8px 0}
+code{background:#edf1f5;padding:2px 5px}
+button{font:inherit;color:#2450b8;border:1px solid #2450b8;border-radius:9px;background:white;padding:8px 14px;cursor:pointer;margin:4px}
+button:hover,button[aria-pressed=true]{background:#2450b8;color:white}
+output{display:block;margin-top:8px}
+</style>
+<main>
+<header>Работа с базой знаний в GitLab · Урок 01</header>
+<h1>Обновить инструкцию</h1>
+<article>
+<p>В личном кабинете кнопку «Отправить» переименовали в «Подать заявку». Коллеги всё ещё ищут старую кнопку по инструкции.</p>
+<aside>✓ В рабочей ветке инструкция совпадает с экраном. Коллеги могут проверить правку до слияния.</aside>
+<details>
+<summary>Как выполнить</summary>
+<ol>
+<li>От основной ветки создай ветку <code>update-button</code>.</li>
+<li>В ней открой <code>cabinet.md</code> и замени «Нажмите „Отправить“» на «Нажмите „Подать заявку“».</li>
+<li>Сохрани коммит «Обновить название кнопки в инструкции».</li>
+<li>Создай Merge Request из <code>update-button</code> в основную ветку. На вкладке <b>Changes</b> проверь, что изменилась только нужная строка.</li>
+</ol>
+</details>
+</article>
+<section>
+<b>Проверь себя</b>
+<p>Коммит уже в GitLab, но коллега видит старый текст в основной ветке. MR ещё открыт. Где посмотреть правку?</p>
+<button type="button">В основной ветке</button>
+<button type="button">В Changes внутри MR</button>
+<output aria-live="polite"></output>
+</section>
+</main>
+<script>
+const choices = document.querySelectorAll('button')
+const result = document.querySelector('output')
+choices.forEach((choice,i) => choice.onclick = () => {
+  choices.forEach(b => b.setAttribute('aria-pressed',String(b===choice)))
+  result.style.color = i ? '#17803d' : '#b42318'
+  result.textContent = i ? 'Верно! В Changes видны старая и новая строки рядом или одна под другой.' : 'Пока ветки не объединили, в основной ветке остался старый текст. Попробуй ещё раз.'
+})
+</script>
+</html>
